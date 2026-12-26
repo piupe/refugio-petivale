@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Refugio Petivale</title>
+  <meta name="description" content="Un espacio tranquilo, privado y paso a paso para momentos de sobrecarga, crisis, duelo o bloqueo.">
+  <meta name="theme-color" content="#EF7EAA">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Refugio Petivale">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="shortcut icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=2.1">
+</head>
+<body>
+  <div class="petilu-strip" aria-hidden="true">
+    Un lugar tranquilo, paso a paso y a tu ritmo
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button id="btn-home-brand" class="brand" aria-label="Volver al inicio">
+        <img class="brand-icon" src="./icon.svg" alt="" width="34" height="34">
+        <span>
+          <strong id="app-title-display">Refugio Petivale</strong>
+          <small>Privado • Funciona sin internet</small>
+        </span>
+      </button>
+
+      <div class="topbar-actions">
+        <button id="btn-theme" class="pill-soft" type="button" aria-label="Cambiar modo día o noche" title="Cambiar modo día o noche">
+          <span id="theme-label">Noche</span>
+        </button>
+        <button id="btn-quick-sos" class="pill-urgent" type="button">
+          Ayuda ya
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main" class="container" tabindex="-1"></main>
+
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <button class="nav-item active" data-view="home" type="button">
+      <span class="nav-dot dot-pink" aria-hidden="true"></span>
+      <span>Ahora</span>
+    </button>
+    <button class="nav-item" data-view="urgencia" type="button">
+      <span class="nav-dot dot-berry" aria-hidden="true"></span>
+      <span>Urgencia</span>
+    </button>
+    <button class="nav-item" data-view="cuerpo" type="button">
+      <span class="nav-dot dot-sage" aria-hidden="true"></span>
+      <span>Cuerpo</span>
+    </button>
+    <button class="nav-item" data-view="calma" type="button">
+      <span class="nav-dot dot-plum" aria-hidden="true"></span>
+      <span>En calma</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data.js?v=2.1"></script>
+  <script src="./app.js?v=2.1"></script>
+</body>
+</html>

@@ -1,0 +1,871 @@
+:root {
+  color-scheme: light;
+  /* Paleta Petilu (petilu.cl) adaptada a baja carga sensorial y contraste legible */
+  --bg: #FFFBFD;
+  --surface: #FFFFFF;
+  --surface-alt: #FDF4F9;
+  --surface-neutral: #F9F7F8;
+  --border: #F2D7E6;
+  --border-soft: #F7E5EF;
+  --text: #2A1F25;
+  --text-muted: #6C5963;
+
+  /* Rosas Petilu */
+  --pink-pastel: #FFABD9;
+  --pink-hover: #FF8FC9;
+  --pink-brand: #EF7EAA;
+  --pink-deep: #C94E82;
+  --pink-soft: #FFF0F8;
+
+  /* Tonos complementarios suaves y armonizados */
+  --urgent: #B94865;
+  --urgent-soft: #FDF0F3;
+  --urgent-border: #EEC4CF;
+
+  --warm: #B26E4B;
+  --warm-soft: #FDF5EF;
+  --warm-border: #EED4C5;
+
+  --plum: #7E5686;
+  --plum-soft: #F8F1FA;
+  --plum-border: #E2CCE8;
+
+  --slate: #4F6882;
+  --slate-soft: #F1F5FA;
+  --slate-border: #CFDCEB;
+
+  --sage: #4B7A6C;
+  --sage-soft: #EFF7F4;
+  --sage-border: #C9E0D8;
+
+  --radius: 20px;
+  --radius-sm: 14px;
+  --pill: 999px;
+  --font: 'Quicksand', ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  /* Modo Noche Petivale: ciruela-cafe calido sin encandilar (21:00 a 07:00) */
+  --bg: #161215;
+  --surface: #201A1F;
+  --surface-alt: #2A2128;
+  --surface-neutral: #251E23;
+  --border: #3D2F39;
+  --border-soft: #332730;
+  --text: #F5EDF1;
+  --text-muted: #BCA9B3;
+
+  --pink-pastel: #4B2E40;
+  --pink-hover: #F3A2CB;
+  --pink-brand: #E79AC0;
+  --pink-deep: #F0A6CA;
+  --pink-soft: #2C1E27;
+
+  --urgent: #EC8FA6;
+  --urgent-soft: #311D24;
+  --urgent-border: #593340;
+
+  --warm: #E5A989;
+  --warm-soft: #2E231D;
+  --warm-border: #523D32;
+
+  --plum: #CEA8D6;
+  --plum-soft: #281F2B;
+  --plum-border: #48374E;
+
+  --slate: #9FC0DF;
+  --slate-soft: #1E2630;
+  --slate-border: #344457;
+
+  --sage: #8CC4B3;
+  --sage-soft: #1C2B27;
+  --sage-border: #304C44;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.65;
+  letter-spacing: 0.015rem;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100%;
+}
+
+body {
+  padding-bottom: calc(86px + env(safe-area-inset-bottom));
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* Cintillo caracteristico de Petilu */
+.petilu-strip {
+  background: var(--pink-pastel);
+  color: #FFFFFF;
+  text-align: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04rem;
+  padding: 6px 12px;
+  padding-top: calc(6px + env(safe-area-inset-top));
+}
+
+html[data-theme="dark"] .petilu-strip {
+  color: #F6DCEB;
+}
+
+/* Topbar limpia y plana estilo Petilu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.topbar-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 11px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.brand strong {
+  display: block;
+  font-size: 1.04rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--pink-deep);
+}
+
+.brand small {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.pill-soft {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  border-radius: var(--pill);
+  padding: 7px 13px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 36px;
+}
+
+.pill-urgent {
+  border: none;
+  background: var(--pink-brand);
+  color: #FFFFFF;
+  border-radius: var(--pill);
+  padding: 7px 14px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 36px;
+}
+
+.pill-urgent:hover {
+  background: var(--pink-deep);
+}
+
+html[data-theme="dark"] .pill-urgent {
+  background: var(--urgent);
+  color: #1F1216;
+}
+
+/* Layout principal */
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 18px 16px 30px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Tarjetas planas y suaves estilo Petilu */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+
+.card-pink   { background: var(--pink-soft);   border-color: var(--border); }
+.card-urgent { background: var(--urgent-soft); border-color: var(--urgent-border); }
+.card-warm   { background: var(--warm-soft);   border-color: var(--warm-border); }
+.card-plum   { background: var(--plum-soft);   border-color: var(--plum-border); }
+.card-slate  { background: var(--slate-soft);  border-color: var(--slate-border); }
+.card-sage   { background: var(--sage-soft);   border-color: var(--sage-border); }
+
+h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+.view-header {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.back-btn {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  padding: 4px 0;
+  color: var(--pink-deep);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.view-title {
+  font-size: 1.32rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.view-sub {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.section-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.small-note {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+/* Bloques plegables limpios para reducir carga cognitiva */
+details.fold-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 15px 18px;
+}
+
+details.fold-card.card-warm   { background: var(--warm-soft);   border-color: var(--warm-border); }
+details.fold-card.card-urgent { background: var(--urgent-soft); border-color: var(--urgent-border); }
+details.fold-card.card-pink   { background: var(--pink-soft);   border-color: var(--border); }
+details.fold-card.card-plum   { background: var(--plum-soft);   border-color: var(--plum-border); }
+
+details.fold-card summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+details.fold-card summary::-webkit-details-marker {
+  display: none;
+}
+
+details.fold-card summary::after {
+  content: '+';
+  font-size: 1.15rem;
+  color: var(--pink-deep);
+  flex-shrink: 0;
+}
+
+details.fold-card[open] summary::after {
+  content: '−';
+}
+
+.fold-body {
+  margin-top: 12px;
+}
+
+/* Semaforo corporal en Inicio */
+.entry-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.entry-btn {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text);
+  padding: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.entry-btn:hover {
+  border-color: var(--pink-brand);
+}
+
+.entry-btn:active {
+  transform: scale(0.99);
+}
+
+.entry-indicator {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.entry-btn.tone-urgent { border-color: var(--urgent-border); background-color: var(--urgent-soft); }
+.entry-btn.tone-urgent .entry-indicator { background: var(--urgent); }
+
+.entry-btn.tone-warm { border-color: var(--warm-border); background-color: var(--surface); }
+.entry-btn.tone-warm .entry-indicator { background: var(--warm); }
+
+.entry-btn.tone-plum { border-color: var(--plum-border); background-color: var(--surface); }
+.entry-btn.tone-plum .entry-indicator { background: var(--plum); }
+
+.entry-btn.tone-slate { border-color: var(--slate-border); background-color: var(--surface); }
+.entry-btn.tone-slate .entry-indicator { background: var(--slate); }
+
+.entry-btn.tone-sage { border-color: var(--sage-border); background-color: var(--surface); }
+.entry-btn.tone-sage .entry-indicator { background: var(--sage); }
+
+html[data-theme="dark"] .entry-btn {
+  background-color: #241D23;
+  color: #F7EFF3;
+}
+
+html[data-theme="dark"] .entry-btn.tone-urgent {
+  background-color: #341E26;
+  border-color: #6B3C4C;
+}
+
+html[data-theme="dark"] .entry-title {
+  color: #FAF3F7;
+}
+
+html[data-theme="dark"] .entry-desc {
+  color: #C9B7C1;
+}
+
+.entry-title {
+  display: block;
+  font-size: 0.98rem;
+  font-weight: 700;
+  margin-bottom: 3px;
+  color: var(--text);
+}
+
+.entry-desc {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+/* Botones pildora estilo Petilu */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: var(--pill);
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  padding: 10px 18px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 44px;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover {
+  border-color: var(--pink-brand);
+}
+
+.btn-primary {
+  background: var(--pink-deep);
+  border-color: var(--pink-deep);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background: var(--pink-brand);
+  border-color: var(--pink-brand);
+}
+
+html[data-theme="dark"] .btn-primary {
+  color: #1A1015;
+}
+
+.btn-urgent {
+  background: var(--urgent);
+  border-color: var(--urgent);
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] .btn-urgent {
+  color: #1D1014;
+}
+
+.btn-warm {
+  background: var(--warm-soft);
+  border-color: var(--warm-border);
+  color: var(--warm);
+}
+
+.btn-sage {
+  background: var(--sage);
+  border-color: var(--sage);
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] .btn-sage {
+  color: #0E1714;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* Temporizadores */
+.timer-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  text-align: center;
+  padding: 18px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.timer-readout {
+  font-size: 2.6rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+  color: var(--pink-deep);
+  line-height: 1.1;
+}
+
+.timer-readout.urgent {
+  color: var(--urgent);
+}
+
+.progress-track {
+  width: 100%;
+  height: 9px;
+  border-radius: var(--pill);
+  background: var(--border-soft);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--pink-brand);
+  transition: width 0.35s linear;
+}
+
+.progress-fill.urgent {
+  background: var(--urgent);
+}
+
+/* Casillas y botones seleccionables */
+.check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+  background: var(--surface-neutral);
+  cursor: pointer;
+  min-height: 48px;
+}
+
+.check-item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--pink-deep);
+  flex-shrink: 0;
+}
+
+.check-item.checked {
+  background: var(--pink-soft);
+  border-color: var(--border);
+}
+
+.chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.chip {
+  border: 1px solid var(--border);
+  background: var(--surface-neutral);
+  color: var(--text);
+  border-radius: var(--pill);
+  padding: 9px 14px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 40px;
+}
+
+.chip.selected {
+  background: var(--pink-deep);
+  border-color: var(--pink-deep);
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] .chip.selected {
+  color: #1A1015;
+}
+
+.chip.selected-urgent {
+  background: var(--urgent);
+  border-color: var(--urgent);
+  color: #FFFFFF;
+}
+
+/* Pestanas internas */
+.seg-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.seg-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-neutral);
+  border-radius: var(--pill);
+  padding: 9px 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 42px;
+}
+
+.seg-btn.active {
+  background: var(--pink-deep);
+  border-color: var(--pink-deep);
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] .seg-btn.active {
+  color: #1A1015;
+}
+
+/* Guia visual de respiracion */
+.breath-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 10px;
+  text-align: center;
+}
+
+.breath-orb {
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  background: var(--pink-soft);
+  border: 3px solid var(--pink-brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--pink-deep);
+  transition: transform 0.9s ease-in-out;
+}
+
+.breath-orb.inhale-1 { transform: scale(1.16); }
+.breath-orb.inhale-2 { transform: scale(1.28); }
+.breath-orb.exhale   { transform: scale(0.88); }
+
+/* Termometro corporal 1-5 */
+.thermo-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.thermo-btn {
+  border: 1.5px solid var(--border);
+  background: var(--surface-neutral);
+  border-radius: 14px;
+  padding: 10px 4px;
+  cursor: pointer;
+  text-align: center;
+  min-height: 58px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.thermo-btn strong { font-size: 1.1rem; }
+.thermo-btn span { font-size: 0.68rem; color: var(--text-muted); font-weight: 600; }
+
+.thermo-btn.active {
+  background: var(--pink-deep);
+  border-color: var(--pink-deep);
+  color: #FFFFFF;
+}
+
+.thermo-btn.active span { color: inherit; opacity: 0.95; }
+
+.thermo-btn.active.lvl-high {
+  background: var(--urgent);
+  border-color: var(--urgent);
+}
+
+html[data-theme="dark"] .thermo-btn.active {
+  color: #1A1015;
+}
+
+/* Campos y formularios */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.field label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.input, .textarea, .select {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+}
+
+.textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+
+.input:focus, .textarea:focus, .select:focus {
+  outline: 2px solid var(--pink-brand);
+  outline-offset: 1px;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+@media (min-width: 600px) {
+  .two-col {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.preview-box {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-neutral);
+  border: 1px dashed var(--border);
+  white-space: pre-wrap;
+  font-size: 0.88rem;
+}
+
+.list-clean {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mini-del {
+  background: none;
+  border: none;
+  color: var(--urgent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.item-row {
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--surface-neutral);
+  border: 1px solid var(--border-soft);
+}
+
+/* Navegacion inferior */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  background: var(--surface);
+  border-top: 1px solid var(--border-soft);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+}
+
+.nav-item {
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 4px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: 14px;
+}
+
+.nav-item.active {
+  color: var(--pink-deep);
+  background: var(--pink-soft);
+}
+
+.nav-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.dot-pink  { background: var(--pink-brand); }
+.dot-berry { background: var(--urgent); }
+.dot-sage  { background: var(--sage); }
+.dot-plum  { background: var(--plum); }
+
+/* Aviso flotante */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(86px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(12px);
+  background: var(--text);
+  color: var(--bg);
+  padding: 10px 18px;
+  border-radius: var(--pill);
+  font-size: 0.84rem;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 50;
+  max-width: 90vw;
+  text-align: center;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breath-orb, .progress-fill, .entry-btn, .toast {
+    transition: none;
+  }
+}

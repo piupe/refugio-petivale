@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="120" fill="#EF7EAA"/>
+  <circle cx="256" cy="264" r="176" fill="#FFF7FB" fill-opacity="0.22"/>
+  <!-- Soft house / open book silhouette -->
+  <path d="M256 146 L376 244 V364 C376 378 365 388 352 388 H160 C147 388 136 378 136 364 V244 Z" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- Arch doorway / open page curve -->
+  <path d="M214 388 V304 C214 281 233 262 256 262 C279 262 298 281 298 304 V388" fill="none" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"/>
+  <!-- Little Petilu heart detail -->
+  <path d="M256 116 C256 116 232 98 232 82 C232 72 240 65 248 65 C253 65 256 69 256 69 C256 69 259 65 264 65 C272 65 280 72 280 82 C280 98 256 116 256 116 Z" fill="#FFFFFF"/>
+</svg>
