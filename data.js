@@ -116,5 +116,6 @@ window.REFUGIO_DEFAULTS = {
   conflictLogs: [],
   triggerDates: [],
   afterLogs: [],
-  dailyChecks: { date: '', done: [] }
+  dailyChecks: { date: '', done: [] },
+  weeklyCareDone: []
 };

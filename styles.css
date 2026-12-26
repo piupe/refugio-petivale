@@ -803,8 +803,9 @@ html[data-theme="dark"] .thermo-btn.active {
   background: var(--surface);
   border-top: 1px solid var(--border-soft);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+  grid-template-columns: repeat(5, 1fr);
+  padding: 6px 6px calc(8px + env(safe-area-inset-bottom));
+  gap: 2px;
 }
 
 .nav-item {
@@ -815,8 +816,8 @@ html[data-theme="dark"] .thermo-btn.active {
   align-items: center;
   justify-content: center;
   gap: 4px;
-  padding: 6px 4px;
-  font-size: 0.74rem;
+  padding: 6px 2px;
+  font-size: 0.7rem;
   font-weight: 700;
   color: var(--text-muted);
   cursor: pointer;
@@ -837,7 +838,288 @@ html[data-theme="dark"] .thermo-btn.active {
 .dot-pink  { background: var(--pink-brand); }
 .dot-berry { background: var(--urgent); }
 .dot-sage  { background: var(--sage); }
+.dot-slate { background: var(--slate); }
 .dot-plum  { background: var(--plum); }
+
+/* Apartado Entender (psicoeducacion en lenguaje claro) */
+.edu-subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.edu-subtab {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--pill);
+  padding: 8px 13px;
+  font-size: 0.81rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 38px;
+}
+
+.edu-subtab.active {
+  background: var(--pink-deep);
+  border-color: var(--pink-deep);
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] .edu-subtab {
+  background: #241D23;
+  color: #F5EDF1;
+}
+
+html[data-theme="dark"] .edu-subtab.active {
+  background: var(--pink-deep);
+  border-color: var(--pink-deep);
+  color: #1A1015;
+}
+
+.edu-myth-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+@media (min-width: 600px) {
+  .edu-myth-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.edu-myth-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+
+.edu-myth-bad {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--urgent);
+  text-decoration: line-through;
+  opacity: 0.9;
+}
+
+.edu-myth-good {
+  font-size: 0.86rem;
+  margin-top: 4px;
+  color: var(--text);
+}
+
+.edu-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.edu-bar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.edu-bar-btn {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  background: var(--surface-neutral);
+  border: 1.5px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.edu-bar-btn.active {
+  border-color: var(--pink-brand);
+  background: var(--pink-soft);
+}
+
+html[data-theme="dark"] .edu-bar-btn {
+  background: #241D23;
+  color: #F5EDF1;
+}
+
+html[data-theme="dark"] .edu-bar-btn.active {
+  background: #2E1F29;
+  border-color: var(--pink-brand);
+}
+
+.edu-bar-label {
+  font-size: 0.86rem;
+  line-height: 1.3;
+}
+
+.edu-bar-num {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--pink-deep);
+  flex-shrink: 0;
+}
+
+.edu-track {
+  width: 100%;
+  height: 10px;
+  border-radius: var(--pill);
+  background: var(--border-soft);
+  overflow: hidden;
+}
+
+.edu-track-thin {
+  height: 6px;
+}
+
+.edu-fill {
+  height: 100%;
+  border-radius: var(--pill);
+}
+
+.edu-fill-pink  { background: var(--pink-deep); }
+.edu-fill-plum  { background: var(--plum); }
+.edu-fill-sage  { background: var(--sage); }
+.edu-fill-muted { background: var(--text-muted); opacity: 0.45; }
+
+.edu-wave-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.edu-wave-btn {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 1.5px solid var(--border);
+  background: var(--surface-neutral);
+  color: var(--text);
+  border-radius: 14px;
+  padding: 8px 4px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+  min-height: 64px;
+}
+
+.edu-wave-btn strong {
+  font-size: 0.96rem;
+  color: var(--pink-deep);
+}
+
+.edu-wave-btn span {
+  font-size: 0.65rem;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.edu-wave-btn.active {
+  background: var(--pink-deep);
+  border-color: var(--pink-deep);
+  color: #FFFFFF;
+}
+
+.edu-wave-btn.active strong {
+  color: inherit;
+}
+
+html[data-theme="dark"] .edu-wave-btn {
+  background: #241D23;
+  color: #F5EDF1;
+}
+
+html[data-theme="dark"] .edu-wave-btn.active {
+  background: var(--pink-deep);
+  border-color: var(--pink-deep);
+  color: #1A1015;
+}
+
+.edu-wave-detail {
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+}
+
+.edu-wave-sub {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--pink-deep);
+}
+
+.edu-help-card, .edu-method-card, .edu-trans-card {
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-neutral);
+  border: 1px solid var(--border-soft);
+}
+
+.edu-col-box {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.86rem;
+}
+
+.edu-col-yes {
+  border-color: var(--sage-border);
+}
+
+.edu-col-no {
+  border-color: var(--urgent-border);
+}
+
+.edu-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: var(--pill);
+  font-size: 0.7rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.edu-badge-autismo {
+  background: var(--pink-soft);
+  color: var(--pink-deep);
+  border: 1px solid var(--border);
+}
+
+.edu-badge-estudio {
+  background: var(--plum-soft);
+  color: var(--plum);
+  border: 1px solid var(--plum-border);
+}
+
+.edu-badge-trauma {
+  background: var(--sage-soft);
+  color: var(--sage);
+  border: 1px solid var(--sage-border);
+}
+
+.edu-trans-avoid {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--urgent);
+}
+
+.edu-trans-do {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--sage);
+  margin-top: 4px;
+}
 
 /* Aviso flotante */
 .toast {

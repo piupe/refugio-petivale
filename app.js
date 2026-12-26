@@ -38,7 +38,8 @@
         afterLogs: Array.isArray(saved.afterLogs) ? saved.afterLogs : [],
         dailyChecks: saved.dailyChecks && saved.dailyChecks.date === todayKey()
           ? saved.dailyChecks
-          : { date: todayKey(), done: [] }
+          : { date: todayKey(), done: [] },
+        weeklyCareDone: Array.isArray(saved.weeklyCareDone) ? saved.weeklyCareDone : []
       };
       return merged;
     } catch (_) {
@@ -87,7 +88,12 @@
     // Cuerpo
     bodyLevel: 3,
     bodySelected: new Set(),
-    // Conflicto
+    // Conflicto y rabia
+    rageTotal: 1200,
+    rageLeft: 1200,
+    rageRunning: false,
+    rageInterval: null,
+    rageTriggers: new Set(),
     confFact: '',
     confImpact: '',
     confRequest: '',
@@ -106,6 +112,7 @@
     if (runtime.griefInterval) { clearInterval(runtime.griefInterval); runtime.griefInterval = null; runtime.griefRunning = false; }
     if (runtime.fbInterval) { clearInterval(runtime.fbInterval); runtime.fbInterval = null; runtime.fbRunning = false; }
     if (runtime.focusInterval) { clearInterval(runtime.focusInterval); runtime.focusInterval = null; runtime.focusRunning = false; }
+    if (runtime.rageInterval) { clearInterval(runtime.rageInterval); runtime.rageInterval = null; runtime.rageRunning = false; }
     if (runtime.breathTimeout) { clearTimeout(runtime.breathTimeout); runtime.breathTimeout = null; runtime.breathRunning = false; }
   }
 
@@ -243,8 +250,8 @@
           <button class="entry-btn tone-slate" data-go="conflicto" type="button">
             <span class="entry-indicator" aria-hidden="true"></span>
             <span>
-              <span class="entry-title">Pelea, rabia, sensación de rechazo o junta difícil</span>
-              <span class="entry-desc">Guion de pausa, señal de salida, hechos vs. herida vieja y mensaje en 4 pasos.</span>
+              <span class="entry-title">Pelea, rabia al tope, sensación de rechazo o junta difícil</span>
+              <span class="entry-desc">Freno físico de rabia (20 min), guion de pausa, hechos vs. herida vieja y mensaje en 4 pasos.</span>
             </span>
           </button>
 
@@ -649,13 +656,51 @@
     ].filter(Boolean).join('\n\n');
 
     const eventAgreement = `Antes de ir hoy necesito un acuerdo simple para estar tranquila:\n• Tiempo estimado: ${runtime.eventLimit}.\n• Si me saturo o me siento incómoda, mi señal discreta será: ${runtime.eventSignal}.\n• Si hago esa señal, nos retiramos sin discutir ahí.`;
+    const ragePct = Math.round(((runtime.rageTotal - runtime.rageLeft) / runtime.rageTotal) * 100);
+    const rageCauses = [
+      'Calor, ruido, hambre o mucho café',
+      'Alguien cruzó un límite o rompió un acuerdo',
+      'Me sentí ignorada, excluida o pasada a llevar',
+      'Hay pena o miedo escondidos debajo',
+      'Aguanté demasiado antes de decir algo'
+    ];
 
     return `
       <div class="stack">
         <div class="view-header">
           <button class="back-btn" data-go="home" type="button">← Volver</button>
           <h1 class="view-title">Conflicto, rabia o junta difícil</h1>
-          <p class="view-sub">Pausa primero. Separar los hechos concretos de las heridas viejas antes de responder.</p>
+          <p class="view-sub">Primero baja la descarga física de adrenalina; recién después conversa o escribe límites.</p>
+        </div>
+
+        <div class="card card-urgent">
+          <h2 class="section-title">0. Freno físico de rabia al tope (antes de responder o romper algo)</h2>
+          <p class="small-note">La descarga fuerte de adrenalina dura unos <strong>20 minutos</strong>. Hablar, mandar audios o decidir antes sale desde la alarma, no desde ti:</p>
+          <ul class="list-clean">
+            <li><strong>Suelta el teléfono boca abajo</strong> (cero mensajes ni audios en caliente) y sal un momento de la pieza o aléjate de cosas frágiles.</li>
+            <li><strong>Descarga física segura sin daño:</strong> agua helada en cara o muñecas 30 seg, empujar una pared con las palmas con fuerza 30 seg, retorcer fuerte una toalla o caminar rápido / hacer sentadillas 2 min.</li>
+          </ul>
+
+          <div class="timer-box" style="margin-top: 12px;">
+            <div id="rage-readout" class="timer-readout urgent">${fmtTime(runtime.rageLeft)}</div>
+            <div class="progress-track">
+              <div id="rage-bar" class="progress-fill urgent" style="width: ${ragePct}%;"></div>
+            </div>
+            <div class="btn-row" style="justify-content: center; margin-top: 4px;">
+              <button id="btn-rage-toggle" class="btn btn-urgent" type="button">${runtime.rageRunning ? 'Pausar' : 'Iniciar 20 min de enfriamiento'}</button>
+              <button id="btn-rage-reset" class="btn" type="button">Reiniciar</button>
+            </div>
+          </div>
+
+          <p class="small-note" style="margin-top: 12px;"><strong>¿Qué puede estar alimentando esta rabia?</strong> (toca lo que calce):</p>
+          <div class="chip-grid">
+            ${rageCauses.map((cause) => `
+              <button class="chip ${runtime.rageTriggers.has(cause) ? 'selected-urgent' : ''}" data-rage-cause="${escapeHtml(cause)}" type="button">${escapeHtml(cause)}</button>
+            `).join('')}
+          </div>
+          <p class="small-note" style="margin-top: 10px;">
+            Si igual explotaste: no te machaques ni te hagas daño después. Cuando baje la ola puedes reparar la forma sin anular tu límite.
+          </p>
         </div>
 
         <div class="card card-slate">
@@ -1103,6 +1148,19 @@
 
   // ===================== RENDER Y EVENTOS =====================
 
+  function eduCtx() {
+    return {
+      store,
+      escapeHtml,
+      buildWhatsAppUrl,
+      copyText,
+      showToast,
+      saveStore,
+      render,
+      navigate
+    };
+  }
+
   function render() {
     const main = document.getElementById('app-main');
     if (!main) return;
@@ -1116,6 +1174,7 @@
       conflicto: renderConflicto,
       apatia: renderApatia,
       cuerpo: renderCuerpo,
+      entender: () => (window.REFUGIO_EDU ? window.REFUGIO_EDU.render(eduCtx()) : renderHome()),
       calma: renderCalma
     };
 
@@ -1455,6 +1514,53 @@
 
     // Conflicto
     if (runtime.view === 'conflicto') {
+      const rBtn = document.getElementById('btn-rage-toggle');
+      const rReset = document.getElementById('btn-rage-reset');
+      const rRead = document.getElementById('rage-readout');
+      const rBar = document.getElementById('rage-bar');
+
+      rBtn.addEventListener('click', () => {
+        if (runtime.rageRunning) {
+          clearInterval(runtime.rageInterval);
+          runtime.rageRunning = false;
+          rBtn.textContent = 'Reanudar 20 min';
+        } else {
+          if (runtime.rageLeft <= 0) runtime.rageLeft = runtime.rageTotal;
+          runtime.rageRunning = true;
+          rBtn.textContent = 'Pausar';
+          runtime.rageInterval = setInterval(() => {
+            if (runtime.rageLeft > 0) {
+              runtime.rageLeft -= 1;
+              rRead.textContent = fmtTime(runtime.rageLeft);
+              rBar.style.width = `${Math.round(((runtime.rageTotal - runtime.rageLeft) / runtime.rageTotal) * 100)}%`;
+            } else {
+              clearInterval(runtime.rageInterval);
+              runtime.rageRunning = false;
+              rBtn.textContent = 'Enfriamiento listo';
+              showToast('20 minutos listos. Ahora la adrenalina bajó y puedes decidir con más calma.');
+            }
+          }, 1000);
+        }
+      });
+
+      rReset.addEventListener('click', () => {
+        if (runtime.rageInterval) clearInterval(runtime.rageInterval);
+        runtime.rageRunning = false;
+        runtime.rageLeft = runtime.rageTotal;
+        rRead.textContent = fmtTime(runtime.rageTotal);
+        rBar.style.width = '0%';
+        rBtn.textContent = 'Iniciar 20 min de enfriamiento';
+      });
+
+      document.querySelectorAll('[data-rage-cause]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const c = btn.dataset.rageCause;
+          if (runtime.rageTriggers.has(c)) runtime.rageTriggers.delete(c);
+          else runtime.rageTriggers.add(c);
+          btn.classList.toggle('selected-urgent', runtime.rageTriggers.has(c));
+        });
+      });
+
       const pauseIn = document.getElementById('input-pause-time');
       const pausePrev = document.getElementById('pause-preview');
       const pauseWa = document.getElementById('link-wa-pause');
@@ -1587,6 +1693,11 @@
           copyText(`Resumen corporal reciente:\n${summary}`);
         });
       }
+    }
+
+    // Entender (psicoeducacion)
+    if (runtime.view === 'entender' && window.REFUGIO_EDU) {
+      window.REFUGIO_EDU.bind(eduCtx());
     }
 
     // En calma
