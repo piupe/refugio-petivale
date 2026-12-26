@@ -112,6 +112,26 @@
         'No uses frases cursis ni discutas largo para «convencerla» de que se quiera.'
       ],
       phrase: 'No tienes que decir nada bonito ni agradecer. Solo quería dejarte esto listo y que sepas que sigo aquí para lo práctico.'
+    },
+    {
+      id: 'compras',
+      short: 'Compras o exigencias',
+      title: 'Compras compulsivas, exigencias inmediatas o amenaza de desregulación ante un «no»',
+      tone: 'warm',
+      happening: 'Cuando hay angustia, vacío o pendientes pesados que abruman, comprar algo o exigir una solución «ya» busca un alivio rápido. Si escucha un «no», la frustración sube de golpe y puede amenazar con desregularse para evitar ese malestar.',
+      doList: [
+        'Sostén el «no» con voz tranquila, firme y corta. Dar diez explicaciones largas solo alarga la discusión.',
+        'Separa contención de límite: «Te acompaño si sientes que te estás desregulando, pero la respuesta sobre comprar o hacer esto hoy sigue siendo no».',
+        'Aplica la regla de estacionar 48 horas: «Anótalo en tu lista de espera; hoy no se decide ni se compra».',
+        'Cuando baje la intensidad, devuelve el foco a 1 sola prioridad concreta que sí toca resolver primero (gastos básicos, trámites o responsabilidades pendientes).',
+        'Si la amenaza escala a riesgo físico real, activa el protocolo de seguridad (acompañamiento, equipo tratante o *4141), pero nunca resuelvas una amenaza cediendo a la compra.'
+      ],
+      dontList: [
+        'No cedas ni compres por miedo a que se desregule: eso entrena el ciclo sin querer y te deja endeudado, agotado y con rencor.',
+        'No discutas en círculos ni intentes convencerla con discursos largos en medio del impulso.',
+        'No la humilles, no la trates de «caprichosa» ni le saques en cara favores antiguos.'
+      ],
+      phrase: 'Entiendo que te frustre que te diga que no ahora. No se puede tener todo al tiro y primero hay que resolver lo pendiente. Si necesitas que te acompañe a bajar la ola, estoy aquí, pero esta compra queda estacionada y hoy no se hace.'
     }
   ];
 
@@ -168,6 +188,18 @@
       title: '5. Reparar al día siguiente después de una explosión',
       when: 'En calma: cuidar tu dignidad sin guardar rencor eterno ni hacer como que no pasó nada.',
       text: 'Entiendo que ayer estabas muy saturada y no te voy a tratar mal por eso. Al mismo tiempo, me dolió la forma en que me hablaste. Necesito que acordemos usar la pausa antes de llegar a ese punto.'
+    },
+    {
+      id: 'b-compras',
+      title: '6. Decir «no» a una compra compulsiva o exigencia inmediata',
+      when: 'Para poner freno tranquilo, evitar gastos innecesarios y volver a las prioridades reales.',
+      text: 'Te escucho y sé que lo quieres ahora, pero no se puede tener todo al tiro ni corresponde hacer ese gasto hoy. Anótalo para mirarlo en 48 horas; ahora toca enfocarse primero en [pendiente concreto].'
+    },
+    {
+      id: 'b-amenaza',
+      title: '7. Responder si amenaza con desregularse cuando dices «no»',
+      when: 'Para acompañar la emoción sin ceder el límite por miedo.',
+      text: 'Entiendo que este no te dé mucha frustración. Si necesitas un rato para regularte o que te acompañe en silencio, cuenta conmigo; pero desregularte no va a cambiar la decisión de hoy.'
     }
   ];
 
@@ -177,7 +209,8 @@
     { id: 'a3', label: 'Acordamos que cualquiera de los dos puede pedir una pausa con hora de regreso sin que eso signifique abandono ni desprecio.' },
     { id: 'a4', label: 'Definimos una señal discreta de salida para juntas familiares o lugares con mucha gente.' },
     { id: 'a5', label: 'Acordamos respetar silencio o tema liviano justo después de sus sesiones de terapia.' },
-    { id: 'a6', label: 'Sabemos quién más está en la red cercana para apoyarnos y no cargar una sola persona 24/7.' }
+    { id: 'a6', label: 'Acordamos reglas claras sobre compras, pedidos inmediatos y prioridades (estacionar gastos 48 horas y resolver lo pendiente primero).' },
+    { id: 'a7', label: 'Sabemos quién más está en la red cercana para apoyarnos y no cargar una sola persona 24/7.' }
   ];
 
   function loadCheckedAgreements() {
@@ -424,8 +457,20 @@
           </ol>
         </div>
 
+        <div class="card card-urgent">
+          <h2 class="section-title">Contener sin ceder: cuando un «no» trae amenaza de desregulación</h2>
+          <p style="font-size: 0.9rem;">
+            Ante exigencias inmediatas o compras impulsivas, el error más desgastante es ceder por miedo a una crisis. La regla práctica es simple: <strong>acompañas la emoción, pero mantienes firme el límite</strong>.
+          </p>
+          <ul class="list-clean">
+            <li><strong>«No» breve y repetido con calma:</strong> no te enredes justificando mil veces. Decir lo mismo con tono sereno quita combustible a la escalada.</li>
+            <li><strong>Estacionar 48 horas:</strong> decir «anótalo y lo miramos en dos días» valida el deseo sin comprar en caliente.</li>
+            <li><strong>Volver a lo concreto que toca resolver:</strong> cuando baje la ola, ayuda a elegir <strong>un solo pendiente real</strong> (cuentas, trámites, trabajo o descanso) en vez de tapar la ansiedad comprando.</li>
+          </ul>
+        </div>
+
         <div class="card">
-          <h2 class="section-title">5 límites concretos ya redactados</h2>
+          <h2 class="section-title">7 límites concretos ya redactados</h2>
           <p class="small-note">Puedes copiarlos o adaptarlos con tus propias palabras:</p>
           <div class="stack" style="gap: 10px; margin-top: 12px;">
             ${BOUNDARY_SCRIPTS.map((b) => `
@@ -465,7 +510,8 @@
       '2. Qué necesitas que haga exactamente si mandas Código Naranja o Código Rojo.',
       '3. Cómo pedimos una pausa con hora de vuelta sin pensar que el otro está enojado.',
       '4. Qué señal discreta usamos si te saturas en una junta o lugar con gente.',
-      '5. Cómo prefieres que te acompañe justo al salir de terapia.'
+      '5. Cómo prefieres que te acompañe justo al salir de terapia.',
+      '6. Cómo manejamos compras impulsivas o pedidos urgentes (estacionar 48 horas y priorizar lo que toca resolver primero).'
     ].join('\n');
 
     return `
@@ -568,7 +614,8 @@
           '2. Qué necesitas que haga exactamente si mandas Código Naranja o Código Rojo.',
           '3. Cómo pedimos una pausa con hora de vuelta sin pensar que el otro está enojado.',
           '4. Qué señal discreta usamos si te saturas en una junta o lugar con gente.',
-          '5. Cómo prefieres que te acompañe justo al salir de terapia.'
+          '5. Cómo prefieres que te acompañe justo al salir de terapia.',
+          '6. Cómo manejamos compras impulsivas o pedidos urgentes (estacionar 48 horas y priorizar lo que toca resolver primero).'
         ].join('\n');
         copyText(txt);
       });
