@@ -537,8 +537,8 @@
               </button>
             `).join('')}
           </div>
-          <div class="preview-box" style="margin-top: 10px;">
-            <strong>${ctx.escapeHtml(activeBar.title)}:</strong> ${ctx.escapeHtml(activeBar.barNote)}
+          <div class="edu-wave-detail" style="margin-top: 10px;">
+            <strong style="color: var(--pink-deep);">${ctx.escapeHtml(activeBar.title)}:</strong> ${ctx.escapeHtml(activeBar.barNote)}
           </div>
         </div>
 

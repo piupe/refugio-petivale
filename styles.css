@@ -152,6 +152,7 @@ html[data-theme="dark"] .petilu-strip {
   padding: 0;
   text-align: left;
   cursor: pointer;
+  min-width: 0;
 }
 
 .brand-icon {
@@ -180,6 +181,7 @@ html[data-theme="dark"] .petilu-strip {
   display: flex;
   align-items: center;
   gap: 7px;
+  flex-shrink: 0;
 }
 
 .pill-soft {
@@ -187,11 +189,12 @@ html[data-theme="dark"] .petilu-strip {
   background: var(--surface-alt);
   color: var(--text);
   border-radius: var(--pill);
-  padding: 7px 13px;
+  padding: 7px 12px;
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
   min-height: 36px;
+  white-space: nowrap;
 }
 
 .pill-urgent {
@@ -199,11 +202,12 @@ html[data-theme="dark"] .petilu-strip {
   background: var(--pink-brand);
   color: #FFFFFF;
   border-radius: var(--pill);
-  padding: 7px 14px;
+  padding: 7px 13px;
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
   min-height: 36px;
+  white-space: nowrap;
 }
 
 .pill-urgent:hover {
