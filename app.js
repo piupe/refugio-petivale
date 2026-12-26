@@ -1121,8 +1121,18 @@
           </div>
         </details>
 
+        <div class="card card-plum">
+          <h2 class="section-title">6. Guía aparte para familiares y amigos</h2>
+          <p class="small-note">Un enlace directo para compartir con tu mamá, tu esposo o amigos cercanos con pautas para contener crisis y poner límites claros.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="./cercanos.html">Abrir guía para cercanos</a>
+            <button id="btn-calma-copy-cercanos" class="btn" type="button">Copiar enlace</button>
+            <a class="btn" href="${buildWhatsAppUrl('', 'Te comparto esta guía práctica para acompañarme mejor (crisis, cómo funciona mi mente y cómo poner límites sanos): ' + new URL('./cercanos.html', window.location.href).href)}" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+          </div>
+        </div>
+
         <div class="card card-pink">
-          <h2 class="section-title">6. Guardar como ícono en tu iPhone (Safari)</h2>
+          <h2 class="section-title">7. Guardar como ícono en tu iPhone (Safari)</h2>
           <ol class="list-clean">
             <li>Abre esta página en <strong>Safari</strong> (no dentro del visor de WhatsApp).</li>
             <li>Toca el botón <strong>Compartir</strong> (cuadrado con flecha hacia arriba).</li>
@@ -1131,7 +1141,7 @@
         </div>
 
         <div class="card">
-          <h2 class="section-title">7. Respaldo y privacidad</h2>
+          <h2 class="section-title">8. Respaldo y privacidad</h2>
           <p class="small-note">Puedes guardar una copia de tu plan por si cambias de celular o quieres compartirla con tu psicóloga.</p>
           <div class="btn-row">
             <button id="btn-export-json" class="btn" type="button">Descargar respaldo</button>
@@ -1808,6 +1818,13 @@
           render();
         });
       });
+
+      const copyCercanosCalma = document.getElementById('btn-calma-copy-cercanos');
+      if (copyCercanosCalma) {
+        copyCercanosCalma.addEventListener('click', () => {
+          copyText(new URL('./cercanos.html', window.location.href).href);
+        });
+      }
 
       document.getElementById('btn-export-json').addEventListener('click', () => {
         const blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' });

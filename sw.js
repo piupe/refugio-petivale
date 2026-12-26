@@ -1,11 +1,13 @@
-const CACHE_NAME = 'refugio-petivale-v2-3-1';
+const CACHE_NAME = 'refugio-petivale-v2-4';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=2.3.1',
-  './data.js?v=2.3.1',
-  './edu.js?v=2.3.1',
-  './app.js?v=2.3.1',
+  './cercanos.html',
+  './styles.css?v=2.4',
+  './data.js?v=2.4',
+  './edu.js?v=2.4',
+  './app.js?v=2.4',
+  './cercanos.js?v=2.4',
   './manifest.webmanifest',
   './icon.svg'
 ];

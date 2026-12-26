@@ -504,6 +504,16 @@
             <a class="btn" href="${ctx.buildWhatsAppUrl(selected.phone, guideText)}" target="_blank" rel="noopener">Mandar por WhatsApp</a>
           </div>
         </div>
+
+        <div class="card card-plum">
+          <h2 class="section-title">Espacio completo para familiares y amigos</h2>
+          <p class="small-note">Hay una página aparte con guía paso a paso para tu mamá, tu pareja o amigos: cómo contener cada tipo de crisis, cómo entender lo que pasa y cómo poner límites sanos sin romper el vínculo.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="./cercanos.html">Abrir guía para cercanos</a>
+            <button id="btn-edu-copy-cercanos-url" class="btn" type="button">Copiar enlace</button>
+            <a id="link-edu-wa-cercanos" class="btn" href="${ctx.buildWhatsAppUrl(selected.phone, 'Te comparto esta guía práctica para familiares y amigos (cómo acompañar en crisis, entender qué pasa y poner límites sanos): ' + new URL('./cercanos.html', window.location.href).href)}" target="_blank" rel="noopener">Enviar enlace por WhatsApp</a>
+          </div>
+        </div>
       </div>
     `;
   }
@@ -753,6 +763,13 @@
     const copyGuideBtn = document.getElementById('btn-edu-copy-guide');
     if (copyGuideBtn) {
       copyGuideBtn.addEventListener('click', () => ctx.copyText(getGuideShareText()));
+    }
+
+    const copyCercanosUrlBtn = document.getElementById('btn-edu-copy-cercanos-url');
+    if (copyCercanosUrlBtn) {
+      copyCercanosUrlBtn.addEventListener('click', () => {
+        ctx.copyText(new URL('./cercanos.html', window.location.href).href);
+      });
     }
 
     document.querySelectorAll('[data-edu-bar]').forEach((btn) => {

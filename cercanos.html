@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Acompañar a Vale — Guía para Familiares y Amigos</title>
+  <meta name="description" content="Guía práctica y clara para familiares y amigos de Vale: cómo contener crisis, entender qué pasa y poner límites sanos sin romper el vínculo.">
+  <meta name="theme-color" content="#EF7EAA">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Acompañar a Vale">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="shortcut icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=2.4">
+</head>
+<body>
+  <div class="petilu-strip" aria-hidden="true">
+    Guía práctica para familiares y amigos de Vale
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button id="btn-cercanos-brand" class="brand" type="button" aria-label="Volver al inicio de la guía">
+        <img class="brand-icon" src="./icon.svg" alt="" width="34" height="34">
+        <span>
+          <strong>Acompañar a Vale</strong>
+          <small>Familiares y amigos • Refugio Petivale</small>
+        </span>
+      </button>
+
+      <div class="topbar-actions">
+        <button id="btn-theme" class="pill-soft" type="button" aria-label="Cambiar modo día o noche" title="Cambiar modo día o noche">
+          <span id="theme-label">Noche</span>
+        </button>
+        <button id="btn-jump-crisis" class="pill-urgent" type="button">
+          En crisis
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="cercanos-main" class="container" tabindex="-1"></main>
+
+  <nav class="bottom-nav bottom-nav-4" aria-label="Navegación de la guía para cercanos">
+    <button class="nav-item active" data-tab="crisis" type="button">
+      <span class="nav-dot dot-berry" aria-hidden="true"></span>
+      <span>Crisis</span>
+    </button>
+    <button class="nav-item" data-tab="entender" type="button">
+      <span class="nav-dot dot-pink" aria-hidden="true"></span>
+      <span>Entender</span>
+    </button>
+    <button class="nav-item" data-tab="limites" type="button">
+      <span class="nav-dot dot-slate" aria-hidden="true"></span>
+      <span>Límites</span>
+    </button>
+    <button class="nav-item" data-tab="acuerdos" type="button">
+      <span class="nav-dot dot-sage" aria-hidden="true"></span>
+      <span>Acuerdos</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./cercanos.js?v=2.4"></script>
+</body>
+</html>

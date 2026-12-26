@@ -812,6 +812,10 @@ html[data-theme="dark"] .thermo-btn.active {
   gap: 2px;
 }
 
+.bottom-nav.bottom-nav-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
 .nav-item {
   background: none;
   border: none;
