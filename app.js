@@ -23,7 +23,12 @@
         appName: saved.appName && saved.appName !== 'Refugio' ? saved.appName : base.appName,
         clinical: { ...base.clinical, ...(saved.clinical || {}) },
         codes: { ...base.codes, ...(saved.codes || {}) },
-        contacts: Array.isArray(saved.contacts) && saved.contacts.length ? saved.contacts : base.contacts,
+        contacts: Array.isArray(saved.contacts) && saved.contacts.length
+          ? saved.contacts.map((c, idx) => {
+              const oldGeneric = /^Persona de confianza [123]$/.test(c.label || '');
+              return oldGeneric ? { ...c, label: base.contacts[idx]?.label || c.label } : c;
+            })
+          : base.contacts,
         careBox: Array.isArray(saved.careBox) && saved.careBox.length ? saved.careBox : base.careBox,
         friendCards: Array.isArray(saved.friendCards) && saved.friendCards.length ? saved.friendCards : base.friendCards,
         bodyLogs: Array.isArray(saved.bodyLogs) ? saved.bodyLogs : [],
@@ -215,7 +220,7 @@
             <span class="entry-indicator" aria-hidden="true"></span>
             <span>
               <span class="entry-title">Urgencia: quiero cortar el dolor YA o hacerme daño</span>
-              <span class="entry-desc">Temporizador de 15 min, cambio físico sin daño, códigos por WhatsApp y *4141.</span>
+              <span class="entry-desc">Temporizador de 15 min, cambio físico sin daño y acceso directo a tu red cercana.</span>
             </span>
           </button>
 
@@ -360,17 +365,47 @@
         </div>
 
         <details class="fold-card" open>
-          <summary>4. Medicación y líneas de ayuda profesional (Chile)</summary>
+          <summary>4. Medicación y tu red cercana (Mamá, Esposo, Amigo/a)</summary>
           <div class="fold-body">
             <p class="small-note">
-              En medio de una crisis no tomes pastillas extra por tu cuenta ni botes tus remedios de golpe (la suspensión brusca empeora la angustia). Si sientes que no puedes sostener la noche o tienes efectos molestos, llama o escribe a ayuda profesional ahora:
+              En medio de una crisis no tomes pastillas extra por tu cuenta ni botes tus remedios de golpe (cortarlos de golpe empeora la angustia). Si necesitas apoyo ahora, escribe o llama directo a alguien de los tuyos:
             </p>
-            <div class="btn-row">
-              <a class="btn btn-primary btn-block" href="tel:*4141">Llamar *4141 — Prevención del Suicidio (24 horas, gratis)</a>
-              <a class="btn btn-block" href="tel:6003607777">Salud Responde — 600 360 7777</a>
-              ${store.clinical.psychiatristPhone ? `<a class="btn btn-block" href="tel:${cleanPhone(store.clinical.psychiatristPhone)}">Llamar a ${escapeHtml(store.clinical.psychiatristName)}</a>` : ''}
-              ${store.clinical.psychologistPhone ? `<a class="btn btn-block" href="tel:${cleanPhone(store.clinical.psychologistPhone)}">Llamar a ${escapeHtml(store.clinical.psychologistName)}</a>` : ''}
+            <div class="stack" style="gap: 8px; margin-top: 12px;">
+              ${store.contacts.map((c) => {
+                const digits = cleanPhone(c.phone);
+                const waDirect = buildWhatsAppUrl(c.phone, 'Hola, estoy pasando un momento difícil ahora. ¿Puedes acompañarme un rato?');
+                return `
+                  <div class="item-row row-between" style="flex-wrap: wrap;">
+                    <div>
+                      <strong style="font-size: 0.92rem;">${escapeHtml(c.label)}</strong>
+                      <div class="small-note">${digits ? escapeHtml(c.phone) : 'Sin número guardado todavía'}</div>
+                    </div>
+                    <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                      <a class="btn btn-primary" style="min-height: 38px; padding: 6px 13px; font-size: 0.82rem;" href="${waDirect}" target="_blank" rel="noopener">WhatsApp</a>
+                      ${digits ? `<a class="btn" style="min-height: 38px; padding: 6px 13px; font-size: 0.82rem;" href="tel:+${digits}">Llamar</a>` : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+              ${store.clinical.psychologistPhone ? `
+                <div class="item-row row-between" style="flex-wrap: wrap;">
+                  <strong style="font-size: 0.9rem;">${escapeHtml(store.clinical.psychologistName)}</strong>
+                  <a class="btn" style="min-height: 38px; padding: 6px 13px; font-size: 0.82rem;" href="tel:${cleanPhone(store.clinical.psychologistPhone)}">Llamar</a>
+                </div>
+              ` : ''}
+              ${store.clinical.psychiatristPhone ? `
+                <div class="item-row row-between" style="flex-wrap: wrap;">
+                  <strong style="font-size: 0.9rem;">${escapeHtml(store.clinical.psychiatristName)}</strong>
+                  <a class="btn" style="min-height: 38px; padding: 6px 13px; font-size: 0.82rem;" href="tel:${cleanPhone(store.clinical.psychiatristPhone)}">Llamar</a>
+                </div>
+              ` : ''}
             </div>
+            <div class="btn-row">
+              <button class="btn" data-go="calma" type="button">Guardar o editar teléfonos</button>
+            </div>
+            <p class="small-note" style="margin-top: 10px;">
+              Si nadie de tu círculo puede contestar en este minuto, en Chile también existe la línea gratuita y confidencial <a href="tel:*4141" style="color: var(--pink-deep); font-weight: 700;">*4141</a> (24 horas).
+            </p>
           </div>
         </details>
       </div>

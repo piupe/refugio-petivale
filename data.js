@@ -1,9 +1,9 @@
 window.REFUGIO_DEFAULTS = {
   appName: 'Refugio Petivale',
   contacts: [
-    { id: 'c1', label: 'Persona de confianza 1', phone: '' },
-    { id: 'c2', label: 'Persona de confianza 2', phone: '' },
-    { id: 'c3', label: 'Persona de confianza 3', phone: '' }
+    { id: 'c1', label: 'Mamá', phone: '' },
+    { id: 'c2', label: 'Esposo', phone: '' },
+    { id: 'c3', label: 'Amigo/a', phone: '' }
   ],
   clinical: {
     psychologistName: 'Psicóloga',
